@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://crtdv5djku0ij" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="Script" uid="uid://de3jpss66xjfh" path="res://addons/curved_lines_2d/scalable_vector_shape_2d.gd" id="2_5vw27"]
+[ext_resource type="PackedScene" uid="uid://bbno7s3k8thrh" path="res://Block.tscn" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://dlbv4pit17dnu" path="res://addons/curved_lines_2d/scalable_arc.gd" id="3_kek77"]
+[ext_resource type="Script" uid="uid://dl1t88tthmwts" path="res://addons/curved_lines_2d/scalable_arc_list.gd" id="4_4c57u"]
+[ext_resource type="PackedScene" uid="uid://d2gtrvtjrswcp" path="res://Ramp.tscn" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://x22d1tvng8mw" path="res://car.tscn" id="7_272bh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1bvp3"]
+radius = 1100.0
+
+[sub_resource type="Curve2D" id="Curve2D_efxa6"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 607.53, 1100, 0, 607.53, 0, -607.53, 0, 0, 1100, 0, 607.53, 0, -607.53, -1100, 0, -607.53, 0, 607.53, 0, 0, -1100, 0, -607.53, 0, 0, 1100, 0)
+}
+point_count = 5
+
+[sub_resource type="Resource" id="Resource_dg77c"]
+resource_local_to_scene = true
+script = ExtResource("4_4c57u")
+
+[node name="Node2D" type="Node2D" unique_id=578530109]
+script = ExtResource("1_lquwl")
+
+[node name="Planet" type="StaticBody2D" parent="." unique_id=2051970391]
+unique_name_in_owner = true
+position = Vector2(100, 1536)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet" unique_id=314079786]
+shape = SubResource("CircleShape2D_1bvp3")
+
+[node name="Ellipse" type="Node2D" parent="Planet" unique_id=1478294724 node_paths=PackedStringArray("polygon", "line")]
+script = ExtResource("2_5vw27")
+polygon = NodePath("Fill")
+stroke_color = Color(0.10003611, 0.45348656, 9.62615e-08, 1)
+line = NodePath("Stroke")
+curve = SubResource("Curve2D_efxa6")
+update_curve_at_runtime = true
+arc_list = SubResource("Resource_dg77c")
+shape_type = 2
+size = Vector2(2200, 2200)
+rx = 1100.0
+ry = 1100.0
+
+[node name="Fill" type="Polygon2D" parent="Planet/Ellipse" unique_id=872753411]
+color = Color(0, 0.6015625, 0.009399414, 1)
+polygon = PackedVector2Array(1100, 0, 1094.321, 112.471375, 1077.6526, 221.69319, 1050.5476, 327.1126, 1013.5589, 428.17676, 967.2393, 524.33276, 912.1417, 615.02783, 848.8189, 699.7091, 777.8237, 777.8237, 699.7091, 848.8189, 615.02783, 912.1417, 524.33276, 967.2393, 428.17676, 1013.5589, 327.11258, 1050.5476, 221.69319, 1077.6526, 112.471375, 1094.321, 0, 1100, -112.471375, 1094.321, -221.69319, 1077.6526, -327.1126, 1050.5476, -428.17676, 1013.5589, -524.33276, 967.2393, -615.02783, 912.1417, -699.7091, 848.8189, -777.8237, 777.8237, -848.8189, 699.7091, -912.1417, 615.02783, -967.2393, 524.33276, -1013.5589, 428.17676, -1050.5476, 327.11258, -1077.6526, 221.69319, -1094.321, 112.471375, -1100, 0, -1094.321, -112.471375, -1077.6526, -221.69319, -1050.5476, -327.1126, -1013.5589, -428.17676, -967.2393, -524.33276, -912.1417, -615.02783, -848.8189, -699.7091, -777.8237, -777.8237, -699.7091, -848.8189, -615.02783, -912.1417, -524.33276, -967.2393, -428.17676, -1013.5589, -327.11258, -1050.5476, -221.69319, -1077.6526, -112.471375, -1094.321, 0, -1100, 112.471375, -1094.321, 221.69319, -1077.6526, 327.1126, -1050.5476, 428.17676, -1013.5589, 524.33276, -967.2393, 615.02783, -912.1417, 699.7091, -848.8189, 777.8237, -777.8237, 848.8189, -699.7091, 912.1417, -615.02783, 967.2393, -524.33276, 1013.5589, -428.17676, 1050.5476, -327.11258, 1077.6526, -221.69319, 1094.321, -112.471375)
+metadata/_edit_lock_ = true
+
+[node name="Stroke" type="Line2D" parent="Planet/Ellipse" unique_id=1133988483]
+points = PackedVector2Array(1100, 0, 1094.321, 112.471375, 1077.6526, 221.69319, 1050.5476, 327.1126, 1013.5589, 428.17676, 967.2393, 524.33276, 912.1417, 615.02783, 848.8189, 699.7091, 777.8237, 777.8237, 699.7091, 848.8189, 615.02783, 912.1417, 524.33276, 967.2393, 428.17676, 1013.5589, 327.11258, 1050.5476, 221.69319, 1077.6526, 112.471375, 1094.321, 0, 1100, -112.471375, 1094.321, -221.69319, 1077.6526, -327.1126, 1050.5476, -428.17676, 1013.5589, -524.33276, 967.2393, -615.02783, 912.1417, -699.7091, 848.8189, -777.8237, 777.8237, -848.8189, 699.7091, -912.1417, 615.02783, -967.2393, 524.33276, -1013.5589, 428.17676, -1050.5476, 327.11258, -1077.6526, 221.69319, -1094.321, 112.471375, -1100, 0, -1094.321, -112.471375, -1077.6526, -221.69319, -1050.5476, -327.1126, -1013.5589, -428.17676, -967.2393, -524.33276, -912.1417, -615.02783, -848.8189, -699.7091, -777.8237, -777.8237, -699.7091, -848.8189, -615.02783, -912.1417, -524.33276, -967.2393, -428.17676, -1013.5589, -327.11258, -1050.5476, -221.69319, -1077.6526, -112.471375, -1094.321, 0, -1100, 112.471375, -1094.321, 221.69319, -1077.6526, 327.1126, -1050.5476, 428.17676, -1013.5589, 524.33276, -967.2393, 615.02783, -912.1417, 699.7091, -848.8189, 777.8237, -777.8237, 848.8189, -699.7091, 912.1417, -615.02783, 967.2393, -524.33276, 1013.5589, -428.17676, 1050.5476, -327.11258, 1077.6526, -221.69319, 1094.321, -112.471375)
+closed = true
+default_color = Color(0.10003611, 0.45348656, 9.62615e-08, 1)
+sharp_limit = 90.0
+metadata/_edit_lock_ = true
+
+[node name="Ramp" parent="." unique_id=1259129346 instance=ExtResource("3_1bvp3")]
+position = Vector2(106, 399)
+
+[node name="Ramp2" parent="." unique_id=1228788428 instance=ExtResource("4_lquwl")]
+position = Vector2(236, 398)
+
+[node name="Ramp3" parent="." unique_id=1951345059 instance=ExtResource("4_lquwl")]
+position = Vector2(-23, 399)
+rotation = -1.5707964
+
+[node name="Car" parent="." unique_id=1720562508 instance=ExtResource("7_272bh")]
+unique_name_in_owner = true
+position = Vector2(93, 188)
